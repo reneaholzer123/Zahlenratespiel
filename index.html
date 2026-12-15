@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Zahlen-Ratespiel: Errate die geheime Zahl zwischen 1 und 100 mit möglichst wenigen Versuchen." />
+  <title>Zahlen-Ratespiel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1><span class="logo" aria-hidden="true">🎯</span> <span class="title-text">Zahlen-Ratespiel</span></h1>
+      <p class="subtitle">Ich denke an eine Zahl zwischen <strong>1</strong> und <strong>100</strong>. Kannst du sie erraten?</p>
+    </header>
+
+    <div class="layout">
+      <!-- Spielbereich -->
+      <section class="card game-card" aria-labelledby="game-title">
+        <div class="card-head">
+          <h2 id="game-title">Dein Spiel</h2>
+          <button type="button" id="restart-btn" class="btn btn-ghost" title="Aktuelles Spiel abbrechen und neue Zahl erzeugen">
+            ↻ Neustart / Abbrechen
+          </button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Versuche</span>
+            <span class="stat-value" id="attempts">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Bereich</span>
+            <span class="stat-value" id="range">1 – 100</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Zeit</span>
+            <span class="stat-value" id="timer">0:00</span>
+          </div>
+        </div>
+
+        <form id="guess-form" class="guess-form" novalidate autocomplete="off">
+          <label for="guess-input" class="visually-hidden">Dein Tipp</label>
+          <input
+            type="text"
+            id="guess-input"
+            inputmode="numeric"
+            placeholder="Dein Tipp (1–100)"
+            maxlength="3"
+            aria-describedby="feedback"
+          />
+          <button type="submit" id="guess-btn" class="btn btn-primary">Raten</button>
+        </form>
+
+        <div id="feedback" class="feedback feedback-info" role="status" aria-live="polite">
+          Gib deinen ersten Tipp ein und drücke <kbd>Enter</kbd>.
+        </div>
+
+        <!-- Gewinnbereich (erscheint nach dem Erraten) -->
+        <div id="win-panel" class="win-panel" hidden>
+          <div class="win-emoji" aria-hidden="true">🎉</div>
+          <p class="win-text" id="win-text"></p>
+          <form id="name-form" class="name-form" novalidate autocomplete="off">
+            <label for="name-input">Trag dich in die Bestenliste ein:</label>
+            <div class="name-row">
+              <input type="text" id="name-input" maxlength="20" placeholder="Dein Name" />
+              <button type="submit" class="btn btn-success">Speichern</button>
+            </div>
+            <p id="name-hint" class="hint" aria-live="polite"></p>
+          </form>
+          <button type="button" id="play-again-btn" class="btn btn-primary btn-block">Noch eine Runde</button>
+        </div>
+
+        <div class="history">
+          <h3>Bisherige Tipps</h3>
+          <ul id="history-list" class="history-list" aria-live="polite">
+            <li class="history-empty">Noch keine Tipps in dieser Runde.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Bestenliste -->
+      <section class="card highscore-card" aria-labelledby="hs-title">
+        <div class="card-head">
+          <h2 id="hs-title">🏆 Bestenliste</h2>
+          <button type="button" id="reset-hs-btn" class="btn btn-danger-ghost btn-small" title="Bestenliste löschen">
+            Zurücksetzen
+          </button>
+        </div>
+        <p class="hs-note">Top 10 · wenigste Versuche gewinnen. Bei Gleichstand zählt die schnellere Zeit.</p>
+        <ol id="highscore-list" class="highscore-list"></ol>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      Läuft komplett lokal im Browser · Bestenliste wird im <code>localStorage</code> gespeichert
+    </footer>
+  </main>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
